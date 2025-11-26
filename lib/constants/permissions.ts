@@ -1,0 +1,90 @@
+export const ROLES = {
+  OWNER: "owner",
+  ADMIN: "admin",
+  MEMBER: "member",
+  VIEWER: "viewer",
+} as const
+
+export type Role = (typeof ROLES)[keyof typeof ROLES]
+
+export const ROLE_HIERARCHY: Record<Role, number> = {
+  owner: 4,
+  admin: 3,
+  member: 2,
+  viewer: 1,
+}
+
+export const PERMISSIONS = {
+  // Company permissions
+  COMPANY_UPDATE: "company.update",
+  COMPANY_DELETE: "company.delete",
+
+  // User management permissions
+  USER_INVITE: "user.invite",
+  USER_REMOVE: "user.remove",
+  USER_UPDATE_ROLE: "user.update_role",
+
+  // Transaction permissions
+  TRANSACTION_CREATE: "transaction.create",
+  TRANSACTION_UPDATE: "transaction.update",
+  TRANSACTION_DELETE: "transaction.delete",
+  TRANSACTION_VIEW: "transaction.view",
+
+  // Invoice permissions
+  INVOICE_CREATE: "invoice.create",
+  INVOICE_UPDATE: "invoice.update",
+  INVOICE_DELETE: "invoice.delete",
+  INVOICE_VIEW: "invoice.view",
+  INVOICE_SEND: "invoice.send",
+
+  // Settings permissions
+  SETTINGS_UPDATE: "settings.update",
+} as const
+
+export type Permission = (typeof PERMISSIONS)[keyof typeof PERMISSIONS]
+
+export const ROLE_PERMISSIONS: Record<Role, Permission[]> = {
+  owner: [
+    PERMISSIONS.COMPANY_UPDATE,
+    PERMISSIONS.COMPANY_DELETE,
+    PERMISSIONS.USER_INVITE,
+    PERMISSIONS.USER_REMOVE,
+    PERMISSIONS.USER_UPDATE_ROLE,
+    PERMISSIONS.TRANSACTION_CREATE,
+    PERMISSIONS.TRANSACTION_UPDATE,
+    PERMISSIONS.TRANSACTION_DELETE,
+    PERMISSIONS.TRANSACTION_VIEW,
+    PERMISSIONS.INVOICE_CREATE,
+    PERMISSIONS.INVOICE_UPDATE,
+    PERMISSIONS.INVOICE_DELETE,
+    PERMISSIONS.INVOICE_VIEW,
+    PERMISSIONS.INVOICE_SEND,
+    PERMISSIONS.SETTINGS_UPDATE,
+  ],
+  admin: [
+    PERMISSIONS.COMPANY_UPDATE,
+    PERMISSIONS.USER_INVITE,
+    PERMISSIONS.USER_REMOVE,
+    PERMISSIONS.USER_UPDATE_ROLE,
+    PERMISSIONS.TRANSACTION_CREATE,
+    PERMISSIONS.TRANSACTION_UPDATE,
+    PERMISSIONS.TRANSACTION_DELETE,
+    PERMISSIONS.TRANSACTION_VIEW,
+    PERMISSIONS.INVOICE_CREATE,
+    PERMISSIONS.INVOICE_UPDATE,
+    PERMISSIONS.INVOICE_DELETE,
+    PERMISSIONS.INVOICE_VIEW,
+    PERMISSIONS.INVOICE_SEND,
+    PERMISSIONS.SETTINGS_UPDATE,
+  ],
+  member: [
+    PERMISSIONS.TRANSACTION_CREATE,
+    PERMISSIONS.TRANSACTION_UPDATE,
+    PERMISSIONS.TRANSACTION_VIEW,
+    PERMISSIONS.INVOICE_CREATE,
+    PERMISSIONS.INVOICE_UPDATE,
+    PERMISSIONS.INVOICE_VIEW,
+    PERMISSIONS.INVOICE_SEND,
+  ],
+  viewer: [PERMISSIONS.TRANSACTION_VIEW, PERMISSIONS.INVOICE_VIEW],
+}
